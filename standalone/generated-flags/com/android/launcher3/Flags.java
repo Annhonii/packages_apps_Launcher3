@@ -9,7 +9,6 @@ public final class Flags {
 
     public static final String FLAG_ALL_APPS_SURFACE = "com.android.launcher3.all_apps_surface";
     public static final String FLAG_APP_LAUNCH_BLUR = "com.android.launcher3.app_launch_blur";
-    public static final String FLAG_APPLOCKAPIS = "com.android.launcher3.appLockApis";
     public static final String FLAG_AVOID_DISPLAY_CUTOUT_BUBBLE_BAR = "com.android.launcher3.avoid_display_cutout_bubble_bar";
     public static final String FLAG_BIND_MODEL_USING_REPOSITORY = "com.android.launcher3.bind_model_using_repository";
     public static final String FLAG_BLUR_ON_MORE_SURFACES = "com.android.launcher3.blur_on_more_surfaces";
@@ -101,7 +100,6 @@ public final class Flags {
     public static final String FLAG_FLOATING_SEARCH_BAR = "com.android.launcher3.floating_search_bar";
     public static final String FLAG_FORCE_MONOCHROME_APP_ICONS = "com.android.launcher3.force_monochrome_app_icons";
     public static final String FLAG_FORCE_MONOCHROME_APP_ICONS_ADAPT_COLORS = "com.android.launcher3.force_monochrome_app_icons_adapt_colors";
-    public static final String FLAG_GENERATEDPREVIEWS = "com.android.launcher3.generatedPreviews";
     public static final String FLAG_GESTURE_NAV_TOUCH_INPUT_OPTIMIZATIONS = "com.android.launcher3.gesture_nav_touch_input_optimizations";
     public static final String FLAG_HIDE_AUTOMATED_TASKS_IN_OVERVIEW = "com.android.launcher3.hide_automated_tasks_in_overview";
     public static final String FLAG_HOME_SCREEN_EDIT_IMPROVEMENTS = "com.android.launcher3.home_screen_edit_improvements";
@@ -120,7 +118,6 @@ public final class Flags {
     public static final String FLAG_RESTORE_ARCHIVED_APP_ICONS_FROM_DB = "com.android.launcher3.restore_archived_app_icons_from_db";
     public static final String FLAG_SHOW_CREATE_WIDGET_BTN_IN_PICKER = "com.android.launcher3.show_create_widget_btn_in_picker";
     public static final String FLAG_SHOW_FILES_ON_HOME_SCREEN = "com.android.launcher3.show_files_on_home_screen";
-    public static final String FLAG_SHOWHOMEBEHINDDESKTOP = "com.android.launcher3.showHomeBehindDesktop";
     public static final String FLAG_SIMPLIFIED_LAUNCHER_MODEL_BINDING = "com.android.launcher3.simplified_launcher_model_binding";
     public static final String FLAG_TASKBAR_QUIET_MODE_CHANGE_SUPPORT = "com.android.launcher3.taskbar_quiet_mode_change_support";
     public static final String FLAG_TOOLTIP_EDU_COMBINATOR = "com.android.launcher3.tooltip_edu_combinator";
@@ -130,7 +127,6 @@ public final class Flags {
 
     public static boolean allAppsSurface() { return false; }
     public static boolean appLaunchBlur() { return false; }
-    public static boolean appLockApis() { return false; }
     public static boolean avoidDisplayCutoutBubbleBar() { return false; }
     public static boolean bindModelUsingRepository() { return false; }
     public static boolean blurOnMoreSurfaces() { return false; }
@@ -222,7 +218,6 @@ public final class Flags {
     public static boolean floatingSearchBar() { return false; }
     public static boolean forceMonochromeAppIcons() { return false; }
     public static boolean forceMonochromeAppIconsAdaptColors() { return false; }
-    public static boolean generatedPreviews() { return false; }
     public static boolean gestureNavTouchInputOptimizations() { return false; }
     public static boolean hideAutomatedTasksInOverview() { return false; }
     public static boolean homeScreenEditImprovements() { return false; }
@@ -241,7 +236,6 @@ public final class Flags {
     public static boolean restoreArchivedAppIconsFromDb() { return false; }
     public static boolean showCreateWidgetBtnInPicker() { return false; }
     public static boolean showFilesOnHomeScreen() { return false; }
-    public static boolean showHomeBehindDesktop() { return false; }
     public static boolean simplifiedLauncherModelBinding() { return false; }
     public static boolean taskbarQuietModeChangeSupport() { return false; }
     public static boolean tooltipEduCombinator() { return false; }

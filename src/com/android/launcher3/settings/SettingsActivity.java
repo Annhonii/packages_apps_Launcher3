@@ -311,7 +311,19 @@ public class SettingsActivity extends CollapsingToolbarBaseActivity
             if (key == null) {
                 return true;
             }
+            Intent prefIntent = preference.getIntent();
+            if (prefIntent != null && prefIntent.getComponent() != null
+                    && "com.android.launcher3".equals(prefIntent.getComponent().getPackageName())) {
+                String className = prefIntent.getComponent().getClassName();
+                Intent fixedIntent = new Intent(prefIntent);
+                fixedIntent.setClassName(getContext().getPackageName(), className);
+                preference.setIntent(fixedIntent);
+            }
             switch (key) {
+                case "recents":
+                    preference.setEnabled(false);
+                    preference.setSummary(R.string.standalone_recents_unavailable_summary);
+                    return true;
                 case NOTIFICATION_DOTS_PREFERENCE_KEY:
                     return BuildConfig.NOTIFICATION_DOTS_ENABLED;
                 case DEVELOPER_OPTIONS_KEY:

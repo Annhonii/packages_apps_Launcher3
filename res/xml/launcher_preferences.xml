@@ -52,8 +52,9 @@
 
     <Preference
         android:key="recents"
+        android:enabled="false"
         android:title="@string/recents_category_title"
-        android:summary="@string/recents_category_summary"
+        android:summary="@string/standalone_recents_unavailable_summary"
         android:icon="@drawable/ic_homepage_recents">
     <intent
             android:action="android.settings.APPLICATION_DETAILS_SETTINGS"

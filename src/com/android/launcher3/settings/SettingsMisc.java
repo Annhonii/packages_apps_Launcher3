@@ -298,6 +298,16 @@ public class SettingsMisc extends CollapsingToolbarBaseActivity
                         return true;
                     });
                     return true;
+                case "pref_navbar_burn_in_protection":
+                case "pref_navbar_burn_in_interval":
+                case "pref_blur_background_at_app_launch":
+                    preference.setDependency(null);
+                    preference.setEnabled(false);
+                    preference.setSummary(R.string.standalone_recents_unavailable_summary);
+                    if (preference instanceof androidx.preference.TwoStatePreference) {
+                        ((androidx.preference.TwoStatePreference) preference).setChecked(false);
+                    }
+                    return true;
                 case SUGGESTIONS_KEY:
                     // Show if Device Personalization Services is present.
                     return isDPSEnabled(getContext());

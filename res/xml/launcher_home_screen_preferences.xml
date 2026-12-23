@@ -29,18 +29,19 @@
         <SwitchPreferenceCompat
             android:key="pref_sleep_gesture"
             android:title="@string/pref_sleep_gesture_title"
-            android:summary="@string/pref_sleep_gesture_summary"
-            android:defaultValue="true"
+            android:summary="@string/standalone_sleep_unavailable_summary"
+            android:enabled="false"
+            android:defaultValue="false"
             android:persistent="true"
             launcher:iconSpaceReserved="false" />
 
         <SwitchPreferenceCompat
             android:key="pref_sleep_gesture_haptic"
             android:title="@string/pref_sleep_gesture_haptic_title"
-            android:summary="@string/pref_sleep_gesture_haptic_summary"
-            android:defaultValue="true"
+            android:summary="@string/standalone_sleep_unavailable_summary"
+            android:enabled="false"
+            android:defaultValue="false"
             android:persistent="true"
-            android:dependency="pref_sleep_gesture"
             launcher:iconSpaceReserved="false" />
 
     </PreferenceCategory>
@@ -205,18 +206,18 @@
         <SwitchPreferenceCompat
             android:key="pref_quickspace_np"
             android:title="@string/quickspace_now_playing_title"
-            android:summary="@string/quickspace_now_playing_summary"
-            android:dependency="pref_quickspace"
-            android:defaultValue="true"
+            android:summary="@string/standalone_media_unavailable_summary"
+            android:enabled="false"
+            android:defaultValue="false"
             android:persistent="true"
             launcher:iconSpaceReserved="false" />
 
         <SwitchPreferenceCompat
             android:key="pref_quickspace_weather"
             android:title="@string/quick_event_ambient_weather_title"
-            android:summary="@string/quick_event_ambient_weather_summary"
-            android:dependency="pref_quickspace"
-            android:defaultValue="true"
+            android:summary="@string/standalone_weather_unavailable_summary"
+            android:enabled="false"
+            android:defaultValue="false"
             android:persistent="true"
             launcher:iconSpaceReserved="false" />
 
@@ -241,8 +242,8 @@
         <SwitchPreferenceCompat
             android:key="pref_quickspace_weather_city"
             android:title="@string/quick_event_weather_city_title"
-            android:summary="@string/quick_event_weather_city_summary"
-            android:dependency="pref_quickspace_weather"
+            android:summary="@string/standalone_weather_unavailable_summary"
+            android:enabled="false"
             android:defaultValue="false"
             android:persistent="true"
             launcher:iconSpaceReserved="false" />
@@ -250,9 +251,9 @@
         <SwitchPreferenceCompat
             android:key="pref_quickspace_weather_text"
             android:title="@string/quick_event_weather_text_title"
-            android:summary="@string/quick_event_weather_text_summary"
-            android:dependency="pref_quickspace_weather"
-            android:defaultValue="true"
+            android:summary="@string/standalone_weather_unavailable_summary"
+            android:enabled="false"
+            android:defaultValue="false"
             android:persistent="true"
             launcher:iconSpaceReserved="false" />
 

@@ -1,9 +1,10 @@
-package android.os;
+package com.android.launcher3.compat;
 
 import java.lang.reflect.Method;
 
 /**
  * Safe reflection wrapper over hidden android.os.SystemProperties for standalone builds.
+ * Lives under com.android.launcher3.compat to avoid colliding with framework.jar.
  */
 public final class SystemProperties {
     private static Class<?> sClass;

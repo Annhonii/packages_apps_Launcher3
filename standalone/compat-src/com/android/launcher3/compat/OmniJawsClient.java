@@ -1,10 +1,12 @@
-package com.android.internal.util.crdroid;
+package com.android.launcher3.compat;
 
 import android.content.Context;
 import android.graphics.drawable.Drawable;
 
 /**
  * Standalone no-op stub for OmniJawsClient (optional weather provider on custom ROMs).
+ * Lives under com.android.launcher3.compat so Android's parent-first BootClassLoader
+ * cannot shadow it with framework.jar's hidden com.android.internal.util.crdroid.OmniJawsClient.
  */
 public class OmniJawsClient {
     public static final int EXTRA_ERROR_NETWORK = 0;

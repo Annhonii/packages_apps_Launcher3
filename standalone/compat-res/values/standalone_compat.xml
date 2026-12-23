@@ -12,4 +12,10 @@
     <item name="slider_value_text" type="id" />
 
     <style name="Theme.SubSettingsBase.Expressive" parent="@style/HomeSettings.Theme" />
+
+    <string name="standalone_recents_unavailable_summary">Unavailable in standalone mode (requires Quickstep/system launcher)</string>
+    <string name="standalone_weather_unavailable_summary">Unavailable in standalone mode (requires OmniJaws custom ROM)</string>
+    <string name="standalone_media_unavailable_summary">Unavailable in standalone mode (requires system media permission)</string>
+    <string name="standalone_sleep_unavailable_summary">Unavailable in standalone mode (requires Quickstep/system power access)</string>
+    <string name="standalone_system_unavailable_summary">Unavailable in standalone mode (requires system/ROM integration)</string>
 </resources>

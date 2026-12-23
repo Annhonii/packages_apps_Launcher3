@@ -15,18 +15,20 @@
     <SwitchPreferenceCompat
         android:key="pref_navbar_burn_in_protection"
         android:title="@string/navbar_burn_in_protection_title"
-        android:summary="@string/navbar_burn_in_protection_summary"
-        android:defaultValue="true"
+        android:summary="@string/standalone_recents_unavailable_summary"
+        android:enabled="false"
+        android:defaultValue="false"
         android:persistent="true"
         launcher:iconSpaceReserved="false" />
 
     <com.android.launcher3.settings.preferences.CustomSeekBarPreference
         android:key="pref_navbar_burn_in_interval"
         android:title="@string/navbar_burn_in_interval_title"
+        android:summary="@string/standalone_recents_unavailable_summary"
+        android:enabled="false"
         android:persistent="true"
         android:max="300"
         android:defaultValue="60"
-        android:dependency="pref_navbar_burn_in_protection"
         settings:min="15"
         settings:units="s"
         launcher:iconSpaceReserved="false" />
@@ -46,8 +48,9 @@
     <SwitchPreferenceCompat
         android:key="pref_blur_background_at_app_launch"
         android:title="@string/pref_blur_background_at_app_launch_title"
-        android:summary="@string/pref_blur_background_at_app_launch_summary"
-        android:defaultValue="true"
+        android:summary="@string/standalone_recents_unavailable_summary"
+        android:enabled="false"
+        android:defaultValue="false"
         android:persistent="true"
         launcher:iconSpaceReserved="false" />
 

@@ -25,7 +25,7 @@ import android.graphics.drawable.Drawable;
 import android.media.MediaMetadata;
 import android.os.Handler;
 import android.util.Log;
-import com.android.internal.util.crdroid.OmniJawsClient;
+import com.android.launcher3.compat.OmniJawsClient;
 import com.android.launcher3.LauncherPrefs;
 import com.android.launcher3.R;
 import com.android.launcher3.util.MSMHProxy;
@@ -202,7 +202,7 @@ public class QuickspaceController
           mWeatherInitialized = true;
           queryAndUpdateWeather();
         }
-      } catch (Exception e) {
+      } catch (Exception | LinkageError e) {
         Log.w(TAG, "Failed to initialize weather client", e);
         mWeatherInitialized = false;
       }

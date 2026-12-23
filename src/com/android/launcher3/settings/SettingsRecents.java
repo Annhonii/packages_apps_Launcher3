@@ -276,6 +276,11 @@ public class SettingsRecents extends CollapsingToolbarBaseActivity
         }
 
         protected boolean initPreference(Preference preference) {
+            if (!(preference instanceof PreferenceGroup)) {
+                preference.setDependency(null);
+                preference.setEnabled(false);
+                preference.setSummary(R.string.standalone_recents_unavailable_summary);
+            }
             return true;
         }
 

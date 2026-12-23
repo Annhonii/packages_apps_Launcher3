@@ -1,15 +1,17 @@
-package com.android.internal.content;
+package com.android.launcher3.compat;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.UserHandle;
 
 /**
  * Lightweight standalone replacement for hidden com.android.internal.content.PackageMonitor.
+ * Lives under com.android.launcher3.compat to avoid colliding with framework.jar.
  */
 public abstract class PackageMonitor extends BroadcastReceiver {
     private Context mRegisteredContext;
@@ -26,7 +28,11 @@ public abstract class PackageMonitor extends BroadcastReceiver {
         filter.addDataScheme("package");
         Handler handler = thread != null ? new Handler(thread) : null;
         try {
-            context.registerReceiver(this, filter, null, handler);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                context.registerReceiver(this, filter, null, handler, Context.RECEIVER_EXPORTED);
+            } else {
+                context.registerReceiver(this, filter, null, handler);
+            }
         } catch (Exception ignored) {
         }
     }

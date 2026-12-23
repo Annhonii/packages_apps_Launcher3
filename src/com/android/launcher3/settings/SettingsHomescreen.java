@@ -351,7 +351,37 @@ public class SettingsHomescreen extends CollapsingToolbarBaseActivity
         }
 
         protected boolean initPreference(Preference preference) {
+            String key = preference.getKey();
+            if (key == null) {
+                return true;
+            }
+            switch (key) {
+                case "pref_sleep_gesture":
+                case "pref_sleep_gesture_haptic":
+                    disableStandalonePreference(preference,
+                            R.string.standalone_sleep_unavailable_summary);
+                    break;
+                case "pref_quickspace_np":
+                    disableStandalonePreference(preference,
+                            R.string.standalone_media_unavailable_summary);
+                    break;
+                case "pref_quickspace_weather":
+                case "pref_quickspace_weather_city":
+                case "pref_quickspace_weather_text":
+                    disableStandalonePreference(preference,
+                            R.string.standalone_weather_unavailable_summary);
+                    break;
+            }
             return true;
+        }
+
+        private void disableStandalonePreference(Preference preference, int summaryResId) {
+            preference.setDependency(null);
+            preference.setEnabled(false);
+            preference.setSummary(summaryResId);
+            if (preference instanceof androidx.preference.TwoStatePreference) {
+                ((androidx.preference.TwoStatePreference) preference).setChecked(false);
+            }
         }
 
         private void updateIsGoogleAppEnabled() {

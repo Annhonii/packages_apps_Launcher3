@@ -22,7 +22,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.BatteryManager;
 import android.os.SystemClock;
-import android.os.SystemProperties;
+import com.android.launcher3.compat.SystemProperties;
 import android.provider.Settings;
 import android.text.TextUtils;
 import com.android.launcher3.LauncherPrefs;

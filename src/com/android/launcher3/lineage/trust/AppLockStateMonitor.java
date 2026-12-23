@@ -18,7 +18,7 @@ package com.android.launcher3.lineage.trust;
 import android.content.Context;
 import android.os.UserHandle;
 
-import com.android.internal.content.PackageMonitor;
+import com.android.launcher3.compat.PackageMonitor;
 import com.android.launcher3.LauncherAppState;
 
 /** Invalidates Launcher package state after a system AppLock change. */

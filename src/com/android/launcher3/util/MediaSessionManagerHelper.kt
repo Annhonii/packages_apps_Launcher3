@@ -68,10 +68,12 @@ class MediaSessionManagerHelper private constructor(private val context: Context
     }
 
     init {
-        lastSavedPackageName = Settings.System.getString(
-            context.contentResolver,
-            "media_session_last_package_name"
-        )
+        lastSavedPackageName = runCatching {
+            Settings.System.getString(
+                context.contentResolver,
+                "media_session_last_package_name"
+            )
+        }.getOrNull()
     }
 
     @Synchronized

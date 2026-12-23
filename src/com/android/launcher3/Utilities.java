@@ -26,7 +26,7 @@ import static com.android.launcher3.util.Executors.MAIN_EXECUTOR;
 import static com.android.launcher3.util.SplitConfigurationOptions.STAGE_POSITION_BOTTOM_OR_RIGHT;
 import static com.android.launcher3.util.SplitConfigurationOptions.STAGE_POSITION_TOP_OR_LEFT;
 import static com.android.launcher3.util.SplitConfigurationOptions.STAGE_TYPE_MAIN;
-import static com.android.window.flags.Flags.enableNonDefaultDisplaySplitBugfix;
+import static com.android.launcher3.compat.FrameworkFlags.enableNonDefaultDisplaySplitBugfix;
 
 import android.app.ActivityManager;
 import android.app.ActivityOptions;
