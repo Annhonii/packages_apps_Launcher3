@@ -263,8 +263,10 @@ public class LoaderTask implements Runnable {
     }
 
     private void sendFirstScreenActiveInstallsBroadcast() {
-        // Screen set is never empty
         IntArray allScreens = mBgDataModel.itemsIdMap.collectWorkspaceScreens();
+        if (allScreens.isEmpty()) {
+            return;
+        }
         final int firstScreen = allScreens.get(0);
         IntSet firstScreens = IntSet.wrap(firstScreen);
 
@@ -277,7 +279,8 @@ public class LoaderTask implements Runnable {
         List<FirstScreenBroadcastModel> broadcastModels =
                 mFirstScreenBroadcastHelper.createModelsForFirstScreenBroadcast(
                         firstScreenItems,
-                        mInstallingPkgsCached,
+                        mInstallingPkgsCached != null
+                                ? mInstallingPkgsCached : Collections.emptyMap(),
                         mBgDataModel.itemsIdMap.stream().filter(WIDGET_FILTER).toList(),
                         shouldAttachArchivingExtras
                 );
@@ -478,11 +481,11 @@ public class LoaderTask implements Runnable {
             mBgDataModel.clear();
             mPendingPackages.clear();
 
-            final HashMap<PackageUserKey, SessionInfo> installingPkgs =
+            final HashMap<PackageUserKey, SessionInfo> activeSessions =
                     mSessionHelper.getActiveSessions();
-            if (Flags.enableSupportForArchiving()) {
-                mInstallingPkgsCached = installingPkgs;
-            }
+            final HashMap<PackageUserKey, SessionInfo> installingPkgs =
+                    activeSessions != null ? activeSessions : new HashMap<>();
+            mInstallingPkgsCached = installingPkgs;
             installingPkgs.forEach(mIconCache::updateSessionCache);
             FileLog.d(TAG, "loadWorkspace: Packages with active install/update sessions: "
                     + installingPkgs.keySet().stream().map(info -> info.mPackageName).toList());
