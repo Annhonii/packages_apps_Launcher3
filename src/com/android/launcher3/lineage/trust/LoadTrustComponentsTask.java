@@ -71,9 +71,9 @@ public class LoadTrustComponentsTask extends AsyncTask<Void, Integer, List<Trust
                 try {
                     applicationInfo = mPackageManager.getApplicationInfo(pkgName,
                             PackageManager.ApplicationInfoFlags.of(
-                                    PackageManager.GET_APP_LOCK_INFO));
-                    isAppLockSupported = applicationInfo.isAppLockSupported;
-                    isAppLockEnabled = applicationInfo.isAppLockEnabled;
+                                    0));
+                    isAppLockSupported = false;
+                    isAppLockEnabled = false;
                 } catch (SecurityException e) {
                     // The AppLock API is only available to LOCK_APPS role holders.
                     applicationInfo = mPackageManager.getApplicationInfo(pkgName,

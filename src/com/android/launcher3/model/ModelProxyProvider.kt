@@ -16,7 +16,6 @@
 
 package com.android.launcher3.model
 
-import android.Manifest.permission.ACCESS_LAUNCHER_DATA
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.ContentUris
@@ -46,6 +45,8 @@ import com.android.launcher3.util.LayoutImportExportHelper
 import com.android.launcher3.widget.LauncherWidgetHolder
 import java.util.concurrent.Executor
 import javax.inject.Inject
+
+private const val ACCESS_LAUNCHER_DATA = "android.permission.ACCESS_LAUNCHER_DATA"
 
 /**
  * This provider facilitates the import and export of home screen metadata within the Launcher's

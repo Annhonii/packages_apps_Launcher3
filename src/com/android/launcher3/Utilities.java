@@ -1001,7 +1001,7 @@ public final class Utilities {
             Log.e(TAG, "failed to check isResizeableActivity:", e);
             return false;
         }
-        return ActivityInfo.isResizeableMode(info.resizeMode);
+        return false /* standalone: freeform resizeMode API is hidden */;
     }
 
     public static void startLmoFreeform(Context context, ComponentName activity,
@@ -1020,7 +1020,7 @@ public final class Utilities {
     }
 
     public static void startLmoFreeform(Context context, ComponentName activity) {
-        startLmoFreeform(context, activity, UserHandle.myUserId());
+        startLmoFreeform(context, activity, 0);
     }
 
     public static boolean blurBackgroundAtAppLaunch(Context context) {

@@ -38,7 +38,8 @@ public class ThirdPartyIconProvider extends LauncherIconProvider {
     @Override
     public Drawable getIcon(ComponentInfo info, int iconDpi) {
         ComponentKey key = new ComponentKey(
-                info.getComponentName(), UserHandle.getUserHandleForUid(info.applicationInfo.uid));
+                new android.content.ComponentName(info.packageName, info.name),
+                UserHandle.getUserHandleForUid(info.applicationInfo.uid));
 
         IconResolver.DefaultDrawableProvider fallback =
                 () -> super.getIcon(info, iconDpi);

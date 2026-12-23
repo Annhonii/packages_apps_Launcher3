@@ -43,7 +43,7 @@ public class LauncherApplication extends Application implements AppFunctionConfi
         LauncherComponentProvider.get(this).getMainProcessInitializer().init(this);
         mAppLockStateMonitor = new AppLockStateMonitor(this);
         mAppLockStateMonitor.register(this, getMainLooper(),
-                android.os.UserHandle.of(android.os.UserHandle.myUserId()), false);
+                android.os.Process.myUserHandle(), false);
     }
 
     public LauncherAppComponent getAppComponent() {

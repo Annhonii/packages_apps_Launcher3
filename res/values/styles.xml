@@ -222,9 +222,9 @@
          <item name="android:layoutDirection">locale</item>
  
          <!-- copied from Theme.DeviceDefault.Dialog.Alert -->
-         <item name="dialogCornerRadius">@*android:dimen/config_dialogCornerRadius</item>
-         <item name="android:windowTitleStyle">@*android:style/DialogWindowTitle.DeviceDefault</item>
-         <item name="buttonBarButtonStyle">@*android:style/Widget.DeviceDefault.Button.ButtonBar.AlertDialog</item>
+         <item name="dialogCornerRadius">28dp</item>
+         <item name="android:windowTitleStyle">@android:style/TextAppearance.DeviceDefault.DialogWindowTitle</item>
+         <item name="buttonBarButtonStyle">@style/Widget.MaterialComponents.Button.TextButton.Dialog</item>
     </style>
 
     <!--
@@ -387,7 +387,7 @@
     </style>
 
     <style name="BaseIconRoot" parent="@android:style/TextAppearance.DeviceDefault.DialogWindowTitle">
-        <item name="android:fontFamily">@*android:string/config_bodyFontFamilyMedium</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
     <style name="BaseIconUnBounded" parent="BaseIconRoot">
@@ -478,7 +478,7 @@
     </style>
 
     <style name="TextHeadline" parent="@android:style/TextAppearance.DeviceDefault.DialogWindowTitle">
-        <item name="android:fontFamily">@*android:string/config_bodyFontFamilyMedium</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
     <style name="PrimaryHeadline" parent="@android:style/TextAppearance.DeviceDefault.DialogWindowTitle"/>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="content_parent" type="id" />
+    <item name="content_frame" type="id" />
+    <item name="standalone_action_bar" type="id" />
+    <item name="label_frame" type="id" />
+    <item name="icon_start_frame" type="id" />
+    <item name="icon_start" type="id" />
+    <item name="icon_end_frame" type="id" />
+    <item name="icon_end" type="id" />
+    <item name="slider" type="id" />
+    <item name="slider_value_text" type="id" />
+
+    <style name="Theme.SubSettingsBase.Expressive" parent="@style/HomeSettings.Theme" />
+</resources>

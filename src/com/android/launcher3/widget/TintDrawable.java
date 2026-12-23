@@ -54,11 +54,11 @@ public class TintDrawable extends DrawableWrapper {
     public void inflate(@NonNull Resources r, @NonNull XmlPullParser parser,
             @NonNull AttributeSet attrs, @Nullable Theme theme)
             throws XmlPullParserException, IOException {
-        final TypedArray a = obtainAttributes(r, theme, attrs, R.styleable.TintDrawable);
+        final TypedArray a = theme != null ? theme.obtainStyledAttributes(attrs, R.styleable.TintDrawable, 0, 0) : r.obtainAttributes(attrs, R.styleable.TintDrawable);
 
         super.inflate(r, parser, attrs, theme);
 
-        mThemeAttrs = a.extractThemeAttrs();
+        mThemeAttrs = null;
         updateStateFromTypedArray(a);
         a.recycle();
 
@@ -68,12 +68,6 @@ public class TintDrawable extends DrawableWrapper {
     @Override
     public void applyTheme(Theme t) {
         super.applyTheme(t);
-
-        if (mThemeAttrs != null) {
-            final TypedArray a = t.resolveAttributes(mThemeAttrs, R.styleable.TintDrawable);
-            updateStateFromTypedArray(a);
-            a.recycle();
-        }
 
         // Ensure tint is reapplied after applying the theme to ensure this drawables'
         // tint overrides the underlying drawables' tint.

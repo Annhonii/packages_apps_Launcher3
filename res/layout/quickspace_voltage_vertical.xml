@@ -58,7 +58,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
-            android:fontFamily="@*android:string/config_headlineFontFamily"
+            android:fontFamily="sans-serif-medium"
             android:maxLines="1"
             android:textSize="@dimen/quickspace_vertical_date_size" />
 
@@ -85,7 +85,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/quickspace_vertical_label_gap"
-                android:fontFamily="@*android:string/config_bodyFontFamily"
+                android:fontFamily="sans-serif"
                 android:maxLines="1"
                 android:text="@string/quickspace_vertical_weather"
                 android:textSize="@dimen/quickspace_vertical_label_size" />
@@ -97,7 +97,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:ellipsize="end"
-                android:fontFamily="@*android:string/config_bodyFontFamily"
+                android:fontFamily="sans-serif"
                 android:maxLines="1"
                 android:textSize="@dimen/quickspace_vertical_value_size" />
         </LinearLayout>
@@ -133,7 +133,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/quickspace_vertical_label_gap"
-                android:fontFamily="@*android:string/config_bodyFontFamily"
+                android:fontFamily="sans-serif"
                 android:maxLines="1"
                 android:text="@string/quickspace_vertical_calendar"
                 android:textSize="@dimen/quickspace_vertical_label_size" />
@@ -145,7 +145,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:ellipsize="end"
-                android:fontFamily="@*android:string/config_bodyFontFamily"
+                android:fontFamily="sans-serif"
                 android:maxLines="1"
                 android:textSize="@dimen/quickspace_vertical_value_size" />
         </LinearLayout>
@@ -187,7 +187,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:ellipsize="end"
-                    android:fontFamily="@*android:string/config_bodyFontFamily"
+                    android:fontFamily="sans-serif"
                     android:maxLines="1"
                     android:textSize="@dimen/quickspace_vertical_label_size" />
             </LinearLayout>
@@ -199,7 +199,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/quickspace_vertical_divider_inset"
                 android:ellipsize="end"
-                android:fontFamily="@*android:string/config_bodyFontFamily"
+                android:fontFamily="sans-serif"
                 android:maxLines="2"
                 android:textSize="@dimen/quickspace_vertical_value_size" />
         </LinearLayout>
@@ -235,7 +235,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/quickspace_vertical_label_gap"
-                android:fontFamily="@*android:string/config_bodyFontFamily"
+                android:fontFamily="sans-serif"
                 android:maxLines="1"
                 android:text="@string/quickspace_vertical_battery"
                 android:textSize="@dimen/quickspace_vertical_label_size" />
@@ -247,7 +247,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:ellipsize="end"
-                android:fontFamily="@*android:string/config_bodyFontFamily"
+                android:fontFamily="sans-serif"
                 android:maxLines="1"
                 android:textSize="@dimen/quickspace_vertical_value_size" />
         </LinearLayout>

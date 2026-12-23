@@ -13,16 +13,12 @@ import static com.android.launcher3.logging.StatsLogManager.LauncherEvent.LAUNCH
 import static com.android.launcher3.logging.StatsLogManager.LauncherEvent.LAUNCHER_SYSTEM_SHORTCUT_WIDGETS_TAP;
 import static com.android.launcher3.testing.shared.ResourceUtils.INVALID_RESOURCE_HANDLE;
 
-import android.app.ActivityManagerNative;
-import android.app.IActivityManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.LauncherActivityInfo;
 import android.content.pm.LauncherApps;
-import android.content.pm.GosPackageState;
-import android.content.pm.GosPackageStateFlag;
 import android.content.pm.ShortcutInfo;
 import android.graphics.Rect;
 import android.net.Uri;
@@ -329,7 +325,7 @@ public abstract class SystemShortcut<T extends ActivityContext> extends ItemInfo
             if (pkg == null) {
                 return false;
             }
-            return GosPackageState.get(pkg, itemInfo.user).hasFlag(flag);
+            return false /* GrapheneOS API unavailable on standalone installs */;
         }
 
         @Override
@@ -341,7 +337,7 @@ public abstract class SystemShortcut<T extends ActivityContext> extends ItemInfo
             var opts = android.app.ActivityOptions.makeBasic()
                     .setSplashScreenStyle(SplashScreen.SPLASH_SCREEN_STYLE_SOLID_COLOR)
                     .toBundle();
-            v.getContext().startActivityAsUser(intent, opts, mItemInfo.user);
+            v.getContext().startActivity(intent, opts);
         }
 
         protected abstract Intent getIntent(String targetPkg);
@@ -358,7 +354,7 @@ public abstract class SystemShortcut<T extends ActivityContext> extends ItemInfo
 
         @Nullable
         public static <T extends ActivityContext> StorageScopes<T> maybeGet(T target, ItemInfo itemInfo, View originalView) {
-            if (hasGosPackageStateFlag(itemInfo, GosPackageStateFlag.STORAGE_SCOPES_ENABLED)) {
+            if (false) {
                 return new StorageScopes<>(target, itemInfo, originalView);
             }
 
@@ -367,7 +363,7 @@ public abstract class SystemShortcut<T extends ActivityContext> extends ItemInfo
 
         @Override
         protected Intent getIntent(String targetPkg) {
-            return android.app.StorageScope.createConfigActivityIntent(targetPkg);
+            return null;
         }
     }
 
@@ -382,7 +378,7 @@ public abstract class SystemShortcut<T extends ActivityContext> extends ItemInfo
 
         @Nullable
         public static <T extends ActivityContext> ContactScopes<T> maybeGet(T target, ItemInfo itemInfo, View originalView) {
-            if (hasGosPackageStateFlag(itemInfo, GosPackageStateFlag.CONTACT_SCOPES_ENABLED)) {
+            if (false) {
                 return new ContactScopes<>(target, itemInfo, originalView);
             }
 
@@ -391,7 +387,7 @@ public abstract class SystemShortcut<T extends ActivityContext> extends ItemInfo
 
         @Override
         protected Intent getIntent(String targetPkg) {
-            return android.ext.cscopes.ContactScopesApi.createConfigActivityIntent(targetPackage);
+            return null;
         }
     }
 
@@ -695,7 +691,7 @@ public abstract class SystemShortcut<T extends ActivityContext> extends ItemInfo
         private final String mPackageName;
 
         public KillApp(ActivityContext target, ItemInfo itemInfo, View originalView) {
-            super(R.drawable.ic_kill_app, R.string.recent_task_option_kill_app,
+            super(R.drawable.ic_remove_no_shadow, R.string.remove_system_shortcut_label,
                     target, itemInfo, originalView);
             mPackageName = itemInfo.getTargetComponent().getPackageName();
         }
@@ -703,13 +699,7 @@ public abstract class SystemShortcut<T extends ActivityContext> extends ItemInfo
         @Override
         public void onClick(View view) {
             if (mPackageName != null) {
-                IActivityManager iam = ActivityManagerNative.getDefault();
-                try {
-                    iam.forceStopPackage(mPackageName, UserHandle.USER_CURRENT);
-                    Toast appKilled = Toast.makeText(view.getContext(), R.string.recents_app_killed, Toast.LENGTH_SHORT);
-                    appKilled.show();
-                    AbstractFloatingView.closeAllOpenViews(mTarget);
-                } catch (RemoteException e) { }
+                /* forceStopPackage is a system-only permission unavailable on standalone installs */
             }
         }
     }
@@ -726,7 +716,7 @@ public abstract class SystemShortcut<T extends ActivityContext> extends ItemInfo
         private final ComponentName mComponentName;
 
         public FloatingSystemShortcut(T target, ItemInfo itemInfo, View originalView) {
-            super(R.drawable.picture_in_picture_mobile_24px, R.string.recent_task_option_freeform,
+            super(R.drawable.ic_info_no_shadow, R.string.app_info_drop_target_label,
                     target, itemInfo, originalView);
             mComponentName = itemInfo.getTargetComponent();
         }
@@ -735,7 +725,7 @@ public abstract class SystemShortcut<T extends ActivityContext> extends ItemInfo
         public void onClick(View view) {
             if (mComponentName != null) {
                 Utilities.startLmoFreeform(view.getContext(), mComponentName,
-                        mItemInfo.user.getIdentifier());
+                        0);
                 AbstractFloatingView.closeAllOpenViews(((ActivityContext) mTarget));
             }
         }

@@ -12,7 +12,7 @@
     <!-- Day of the Week -->
     <TextView
         android:id="@+id/quickspace_day_of_week"
-        android:fontFamily="@*android:string/config_headlineFontFamily"
+        android:fontFamily="sans-serif-medium"
         android:paddingStart="16dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -28,7 +28,7 @@
         android:paddingStart="16dp"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:fontFamily="@*android:string/config_headlineFontFamily"
+        android:fontFamily="sans-serif-medium"
         android:textColor="?workspaceTextColor"
         android:textSize="80sp"
         android:format12Hour="h:mm"
@@ -80,7 +80,7 @@
         android:layout_height="wrap_content"
         android:paddingStart="16dp"
         android:paddingEnd="8dp"
-        android:fontFamily="@*android:string/config_bodyFontFamily"
+        android:fontFamily="sans-serif"
         android:textColor="?workspaceTextColor"
         android:textSize="@dimen/quickspace_subtitle_size"
         app:layout_constraintStart_toStartOf="parent"
@@ -124,7 +124,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="?workspaceTextColor"
-                android:fontFamily="@*android:string/config_bodyFontFamily"
+                android:fontFamily="sans-serif"
                 android:textSize="@dimen/quickspace_subtitle_size"
                 android:singleLine="true"/>
         </LinearLayout>
@@ -136,7 +136,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="?workspaceTextColor"
-            android:fontFamily="@*android:string/config_bodyFontFamily"
+            android:fontFamily="sans-serif"
             android:textSize="@dimen/quickspace_subtitle_size"
             android:visibility="gone" />
 
@@ -219,7 +219,7 @@
                 android:layout_height="wrap_content"
                 android:textColor="?workspaceTextColor"
                 android:textSize="16sp"
-                android:fontFamily="@*android:string/config_bodyFontFamily"
+                android:fontFamily="sans-serif"
                 android:ellipsize="end"
                 android:singleLine="true" />
 
@@ -233,7 +233,7 @@
                 android:background="@drawable/bg_battery_level_tag"
                 android:textColor="?android:attr/textColorPrimaryInverse"
                 android:textSize="12sp"
-                android:fontFamily="@*android:string/config_bodyFontFamily"
+                android:fontFamily="sans-serif"
                 android:singleLine="true"/>
 
             <!-- Dots Indicator -->

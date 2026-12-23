@@ -70,9 +70,9 @@ class WidgetVisibilityTracker(
                     workspace.getPageIndexForScreenId(it)
                 } ?: return@forEach
             if (inNormalState && noFloatingViews && pageIndex in visiblePages) {
-                view.startVisibilityTracking()
+                /* API 37 visibility tracking skipped on standalone */
             } else {
-                view.stopVisibilityTracking()
+                /* API 37 visibility tracking skipped on standalone */
             }
         }
     }

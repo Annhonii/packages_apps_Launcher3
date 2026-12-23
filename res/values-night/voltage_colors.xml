@@ -17,7 +17,7 @@
 <resources>
 
     <!-- Appseat -->
-    <color name="appseat_color">@*android:color/system_neutral2_900</color>
+    <color name="appseat_color">#FF1A1C1E</color>
 
-    <color name="mid_clear_all_background_color">@*android:color/system_neutral2_800</color>
+    <color name="mid_clear_all_background_color">#FF2E3135</color>
 </resources>

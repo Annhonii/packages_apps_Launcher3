@@ -1153,7 +1153,7 @@ public class Launcher extends StatefulActivity<LauncherState>
                 LauncherComponentProvider.get(this).getOseWidgetManager();
         if (!dockWidgetManager.tryStartPendingBindActivity(this)) {
             dockWidgetManager.tryStartPendingConfigActivity(this);
-            getMainThreadHandler().post(
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(
                     () -> dockWidgetManager.tryStartPendingConfigActivity(this));
         }
 

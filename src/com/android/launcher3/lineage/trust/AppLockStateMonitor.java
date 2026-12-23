@@ -41,6 +41,6 @@ public final class AppLockStateMonitor extends PackageMonitor {
 
     private void reloadPackage(String packageName) {
         LauncherAppState.INSTANCE.get(mContext).getModel().newModelCallbacks()
-                .onPackageChanged(packageName, UserHandle.of(UserHandle.myUserId()));
+                .onPackageChanged(packageName, android.os.Process.myUserHandle());
     }
 }

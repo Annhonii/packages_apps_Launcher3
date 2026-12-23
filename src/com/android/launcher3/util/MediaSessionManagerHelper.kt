@@ -23,7 +23,7 @@ import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
 import android.media.MediaMetadata
 import android.media.session.MediaController
-import android.media.session.MediaSessionLegacyHelper
+import android.media.AudioManager
 import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
 import android.os.SystemClock
@@ -228,7 +228,7 @@ class MediaSessionManagerHelper private constructor(private val context: Context
     }
 
     private fun dispatchMediaKeyWithWakeLockToMediaSession(keycode: Int) {
-        val helper = MediaSessionLegacyHelper.getHelper(context) ?: return
+        val audioManager = context.getSystemService(AudioManager::class.java) ?: return
         var event = KeyEvent(
             SystemClock.uptimeMillis(),
             SystemClock.uptimeMillis(),
@@ -236,9 +236,9 @@ class MediaSessionManagerHelper private constructor(private val context: Context
             keycode,
             0
         )
-        helper.sendMediaButtonEvent(event, true)
+        audioManager.dispatchMediaKeyEvent(event)
         event = KeyEvent.changeAction(event, KeyEvent.ACTION_UP)
-        helper.sendMediaButtonEvent(event, true)
+        audioManager.dispatchMediaKeyEvent(event)
     }
 
     fun prevSong() {

@@ -20,11 +20,10 @@ import android.widget.TextView;
 
 import com.android.launcher3.Insettable;
 import com.android.launcher3.model.data.ItemInfo;
-import com.android.launcher3.QuickstepTransitionManager;
 import com.android.launcher3.R;
 import com.android.launcher3.util.ActivityOptionsWrapper;
 import com.android.launcher3.util.ComponentKey;
-import com.android.launcher3.uioverrides.QuickstepLauncher;
+import com.android.launcher3.Launcher;
 import com.android.launcher3.util.PackageManagerHelper;
 import com.android.launcher3.views.AbstractSlideInView;
 
@@ -35,7 +34,7 @@ import com.android.launcher3.util.AppReloader;
 import static com.android.launcher3.util.Executors.MAIN_EXECUTOR;
 import static com.android.launcher3.util.Executors.THREAD_POOL_EXECUTOR;
 
-public class InfoBottomSheet extends AbstractSlideInView<QuickstepLauncher>
+public class InfoBottomSheet extends AbstractSlideInView<Launcher>
         implements Insettable {
     private static final long CLOSE_DURATION = 300;
 
@@ -130,30 +129,22 @@ public class InfoBottomSheet extends AbstractSlideInView<QuickstepLauncher>
 
         private ComponentName mComponent;
         private ComponentKey mKey;
-        private QuickstepTransitionManager mAppTransitionManager;
-        private QuickstepLauncher mLauncher;
+        private Launcher mLauncher;
 
         @Override
         public void onCreate(Bundle savedInstanceState) {
             super.onCreate(savedInstanceState);
             mContext = getActivity();
-            mLauncher = (QuickstepLauncher) QuickstepLauncher.getLauncher(mContext);
-            mAppTransitionManager = new QuickstepTransitionManager(mLauncher);
-            mAppTransitionManager.registerRemoteAnimations();
-            mAppTransitionManager.registerRemoteTransitions();
+            mLauncher = (Launcher) Launcher.getLauncher(mContext);
         }
 
-        private QuickstepTransitionManager getAppTransitionManager() {
-            return mAppTransitionManager;
-        }
 
         public ActivityOptionsWrapper getActivityLaunchOptions(View v) {
-            return mAppTransitionManager.getActivityLaunchOptions(v, mItemInfo);
+            return mLauncher.getActivityLaunchOptions(v, mItemInfo);
         }
 
         @Override
         public void onDestroy() {
-            mAppTransitionManager.onActivityDestroyed();
             super.onDestroy();
         }
 
@@ -211,7 +202,7 @@ public class InfoBottomSheet extends AbstractSlideInView<QuickstepLauncher>
         }
 
         private boolean tryStartActivity(Intent intent) {
-            Bundle opts = getAppTransitionManager()
+            Bundle opts = mLauncher
                     .getActivityLaunchOptions(getView(), mItemInfo)
                     .toBundle();
             try {

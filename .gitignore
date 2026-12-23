@@ -11,7 +11,10 @@ bin/
 .idea/
 .gradle/
 local.properties
-gradle/
 build/
-gradlew*
+app/build/
+!gradle/
+!gradle/wrapper/
+!gradlew
+!gradlew.bat
 .DS_Store

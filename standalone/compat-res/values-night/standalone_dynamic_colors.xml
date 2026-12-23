@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="materialColorPrimary">#FFABC7FF</color>
+    <color name="materialColorOnPrimary">#FF0D2F60</color>
+    <color name="materialColorPrimaryFixed">#FFD7E2FF</color>
+    <color name="materialColorPrimaryFixedDim">#FFABC7FF</color>
+    <color name="materialColorOnPrimaryFixed">#FF001B3F</color>
+    <color name="materialColorSecondaryFixed">#FFDCE2F9</color>
+    <color name="materialColorOnSecondaryFixedVariant">#FF3F4759</color>
+    <color name="materialColorSurface">#FF111318</color>
+    <color name="materialColorSurfaceBright">#FF37393E</color>
+    <color name="materialColorSurfaceDim">#FF111318</color>
+    <color name="materialColorSurfaceContainerLowest">#FF0C0E13</color>
+    <color name="materialColorSurfaceContainerLow">#FF191C20</color>
+    <color name="materialColorSurfaceContainer">#FF1D2024</color>
+    <color name="materialColorSurfaceContainerHigh">#FF282A2F</color>
+    <color name="materialColorSurfaceContainerHighest">#FF33353A</color>
+    <color name="materialColorOnSurface">#FFE2E2E9</color>
+    <color name="materialColorOnSurfaceVariant">#FFC4C6D0</color>
+    <color name="materialColorOutline">#FF8E9099</color>
+    <color name="materialColorOutlineVariant">#FF44474F</color>
+    <color name="materialColorSecondary">#FFBEC6DC</color>
+    <color name="materialColorTertiary">#FFDDBCE0</color>
+    <color name="materialColorOnTertiary">#FF3F2844</color>
+    <color name="materialColorTertiaryContainer">#FF573E5B</color>
+    <color name="materialColorOnTertiaryContainer">#FFFAD8FD</color>
+    <color name="materialColorTertiaryFixedDim">#FFDDBCE0</color>
+    <color name="materialColorOnTertiaryFixed">#FF28132E</color>
+    <color name="materialColorSurfaceVariant">#FF44474F</color>
+    <color name="materialColorInverseSurface">#FFE2E2E9</color>
+    <color name="customColorSurfaceEffect0">#FF222731</color>
+    <color name="customColorSurfaceEffect0Fallback">#FF222731</color>
+</resources>

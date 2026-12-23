@@ -164,7 +164,7 @@ public class TrustAppsActivity extends CollapsingToolbarBaseActivity implements
     @Override
     protected void onResume() {
         super.onResume();
-        mPackageMonitor.register(this, getMainLooper(), UserHandle.of(UserHandle.myUserId()),
+        mPackageMonitor.register(this, getMainLooper(), android.os.Process.myUserHandle(),
                 false);
         loadComponents();
     }

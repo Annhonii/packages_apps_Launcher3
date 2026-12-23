@@ -1,0 +1,110 @@
+// Copyright (C) 2018 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_team: "trendy_team_motion",
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+android_library {
+    name: "animationlib",
+    strict_deps: "error",
+    manifest: "AndroidManifest.xml",
+    sdk_version: "system_current",
+    min_sdk_version: "26",
+    static_libs: [
+        "androidx.core_core-animation",
+        "androidx.core_core-ktx",
+        "androidx.annotation_annotation",
+    ],
+    srcs: [
+        "src/**/*.java",
+        "src/**/*.kt",
+    ],
+    resource_dirs: [
+        "res",
+    ],
+    kotlincflags: ["-Xjvm-default=all"],
+}
+
+android_library {
+    name: "animationlib-tests-base",
+    strict_deps: "error",
+    libs: [
+        "android.test.base.stubs.system",
+        "androidx.test.core",
+    ],
+    static_libs: [
+        "animationlib",
+        "androidx.test.ext.junit",
+        "androidx.test.rules",
+        "testables",
+    ],
+}
+
+android_app {
+    name: "TestAnimationLibApp",
+    strict_deps: "error",
+    platform_apis: true,
+    static_libs: [
+        "animationlib-tests-base",
+    ],
+}
+
+android_robolectric_test {
+    enabled: true,
+    name: "animationlib_robo_tests",
+    strict_deps: "error",
+    static_libs: [
+        "androidx.test.ext.junit",
+        "androidx.test.ext.junit-nodeps",
+        "androidx.test.monitor",
+        "androidx.test.monitor-nodeps",
+        "androidx.test.runner",
+        "androidx.test.runner-nodeps",
+        "animationlib",
+        "junit",
+    ],
+    srcs: [
+        "tests/src/**/*.kt",
+        "tests/robolectric/src/**/*.kt",
+    ],
+    java_resource_dirs: ["tests/robolectric/config"],
+    instrumentation_for: "TestAnimationLibApp",
+    strict_mode: false,
+}
+
+android_test {
+    name: "animationlib_tests",
+    strict_deps: "error",
+    manifest: "tests/AndroidManifest.xml",
+
+    static_libs: [
+        "animationlib-tests-base",
+        "androidx.test.ext.junit",
+        "androidx.test.ext.junit-nodeps",
+        "androidx.test.monitor",
+        "androidx.test.monitor-nodeps",
+        "androidx.test.runner",
+        "androidx.test.runner-nodeps",
+        "animationlib",
+        "junit",
+    ],
+    srcs: [
+        "tests/src/**/*.java",
+        "tests/src/**/*.kt",
+    ],
+    kotlincflags: ["-Xjvm-default=all"],
+    test_suites: ["general-tests"],
+}

@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.layout.wrapContentWidth
@@ -122,7 +121,7 @@ fun WorkspaceOrganizerContent(
         horizontalArrangement = spacedBy(WorkspaceOrganizerDimens.workspaceOrganizerSpacing),
         verticalArrangement = spacedBy(WorkspaceOrganizerDimens.workspaceOrganizerSpacing),
         contentPadding =
-            padding.plus(PaddingValues(horizontal = WorkspaceOrganizerDimens.contentSidePadding)),
+            PaddingValues(start = WorkspaceOrganizerDimens.contentSidePadding, top = padding.calculateTopPadding(), end = WorkspaceOrganizerDimens.contentSidePadding, bottom = padding.calculateBottomPadding()),
         modifier = Modifier.fillMaxSize().consumeWindowInsets(padding),
     ) {
         itemsIndexed(pages, key = { _, item -> item.screenId }) { index, item ->

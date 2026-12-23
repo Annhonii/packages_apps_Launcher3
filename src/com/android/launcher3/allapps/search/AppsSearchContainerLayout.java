@@ -127,9 +127,7 @@ public class AppsSearchContainerLayout extends ExtendedEditText
         setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, optionsIcon, null);
     }
 
-    @Override
     protected void viewClicked(InputMethodManager imm) {
-        super.viewClicked(imm);
         if (!mIsSearchSessionActive) {
             mIsSearchSessionActive = true;
             // non-null list to trigger animateToSearchState

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="materialColorPrimary">#FF425E91</color>
+    <color name="materialColorOnPrimary">#FFFFFFFF</color>
+    <color name="materialColorPrimaryFixed">#FFD7E2FF</color>
+    <color name="materialColorPrimaryFixedDim">#FFABC7FF</color>
+    <color name="materialColorOnPrimaryFixed">#FF001B3F</color>
+    <color name="materialColorSecondaryFixed">#FFDCE2F9</color>
+    <color name="materialColorOnSecondaryFixedVariant">#FF3F4759</color>
+    <color name="materialColorSurface">#FFF9F9FF</color>
+    <color name="materialColorSurfaceBright">#FFF9F9FF</color>
+    <color name="materialColorSurfaceDim">#FFD9DAE2</color>
+    <color name="materialColorSurfaceContainerLowest">#FFFFFFFF</color>
+    <color name="materialColorSurfaceContainerLow">#FFF3F3FA</color>
+    <color name="materialColorSurfaceContainer">#FFEDEDF5</color>
+    <color name="materialColorSurfaceContainerHigh">#FFE7E7EF</color>
+    <color name="materialColorSurfaceContainerHighest">#FFE1E2EA</color>
+    <color name="materialColorOnSurface">#FF191C20</color>
+    <color name="materialColorOnSurfaceVariant">#FF44474F</color>
+    <color name="materialColorOutline">#FF74777F</color>
+    <color name="materialColorOutlineVariant">#FFC4C6D0</color>
+    <color name="materialColorSecondary">#FF565E71</color>
+    <color name="materialColorTertiary">#FF705574</color>
+    <color name="materialColorOnTertiary">#FFFFFFFF</color>
+    <color name="materialColorTertiaryContainer">#FFFAD8FD</color>
+    <color name="materialColorOnTertiaryContainer">#FF28132E</color>
+    <color name="materialColorTertiaryFixedDim">#FFDDBCE0</color>
+    <color name="materialColorOnTertiaryFixed">#FF28132E</color>
+    <color name="materialColorSurfaceVariant">#FFE1E2EC</color>
+    <color name="materialColorInverseSurface">#FF2E3036</color>
+    <color name="customColorSurfaceEffect0">#FFE7EBF5</color>
+    <color name="customColorSurfaceEffect0Fallback">#FFE7EBF5</color>
+
+    <!-- Material Expressive homepage palette colors -->
+    <color name="m3_ref_palette_blue30">#FF0842A0</color>
+    <color name="m3_ref_palette_blue90">#FFD3E3FD</color>
+    <color name="m3_ref_palette_blue_variant30">#FF004A77</color>
+    <color name="m3_ref_palette_blue_variant90">#FFC2E7FF</color>
+    <color name="m3_ref_palette_cyan30">#FF004E5C</color>
+    <color name="m3_ref_palette_cyan90">#FFB8F3FF</color>
+    <color name="m3_ref_palette_green30">#FF0F5223</color>
+    <color name="m3_ref_palette_green90">#FFC4EED0</color>
+    <color name="m3_ref_palette_grey30">#FF444746</color>
+    <color name="m3_ref_palette_grey90">#FFE1E3E1</color>
+    <color name="m3_ref_palette_orange30">#FF8F4900</color>
+    <color name="m3_ref_palette_orange90">#FFFFDCC2</color>
+    <color name="m3_ref_palette_pink30">#FF8C1D48</color>
+    <color name="m3_ref_palette_pink90">#FFFFD9E2</color>
+    <color name="m3_ref_palette_purple30">#FF672891</color>
+    <color name="m3_ref_palette_purple90">#FFF0DBFF</color>
+    <color name="m3_ref_palette_red30">#FF8C1D18</color>
+    <color name="m3_ref_palette_red90">#FFF9DEDC</color>
+    <color name="m3_ref_palette_yellow30">#FF6D5100</color>
+    <color name="m3_ref_palette_yellow90">#FFFFE08A</color>
+</resources>

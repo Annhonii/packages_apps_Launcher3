@@ -39,9 +39,9 @@
     <color name="homepage_purple_bg">@color/m3_ref_palette_purple90</color>
 
     <!-- Appseat -->
-    <color name="appseat_color">@*android:color/system_neutral2_50</color>
+    <color name="appseat_color">#FFF1F0F4</color>
 
     <color name="all_apps_label_color_dark_forced">#FF212121</color>
 
-    <color name="mid_clear_all_background_color">@*android:color/system_neutral2_50</color>
+    <color name="mid_clear_all_background_color">#FFF1F0F4</color>
 </resources>

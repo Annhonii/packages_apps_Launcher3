@@ -53,14 +53,12 @@ public abstract class ItemInfoMatcher {
     }
 
     private static boolean isDualAppUser(UserManager userManager, UserHandle user) {
-        return user.getIdentifier() == getCloneUserId(userManager);
+        return false /* hidden clone profile API unavailable on standalone installs */;
     }
 
     public static int getCloneUserId(UserManager userManager) {
         for (UserHandle userHandle : userManager.getUserProfiles()) {
-            if (userManager.getUserInfo(userHandle.getIdentifier()).isCloneProfile()) {
-                return userHandle.getIdentifier();
-            }
+            /* hidden clone profile API unavailable on standalone installs */
         }
         return -1;
     }
